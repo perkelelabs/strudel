@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=macOS
+GenericName=macOS Fullscreen Mode
+Comment=Launch macOS Sonoma directly in native fullscreen Mac Mode
+Exec=@BIN@ --mac
+Icon=com.perkelelabs.MacOS
+Terminal=false
+StartupNotify=true
+Categories=System;Emulator;
+Keywords=macOS;Mac;Sonoma;MacBook;Apple;FaceTime;Strudel;
+StartupWMClass=com.perkelelabs.Strudel

@@ -1,0 +1,15 @@
+FROM registry.fedoraproject.org/fedora:45
+
+RUN dnf install -y --setopt=install_weak_deps=False \
+    dmg2img \
+    mtools \
+    gcc \
+    git \
+    python3 \
+    && dnf clean all
+
+# Build Acidanthera macserial from OpenCorePkg for genuine SMBIOS generation
+RUN git clone --depth 1 https://github.com/acidanthera/OpenCorePkg.git /tmp/oc \
+    && make -C /tmp/oc/Utilities/macserial \
+    && cp /tmp/oc/Utilities/macserial/macserial /usr/local/bin/macserial \
+    && rm -rf /tmp/oc

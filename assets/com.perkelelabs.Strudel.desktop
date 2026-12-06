@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Strudel
+GenericName=macOS Virtual Machine Manager
+Comment=Run macOS virtual machines on Linux with KVM and PipeWire
+Exec=@BIN@
+Icon=com.perkelelabs.Strudel
+Terminal=false
+StartupNotify=true
+Categories=System;Emulator;
+Keywords=macOS;VM;KVM;QEMU;Boxes;FaceTime;Strudel;
+StartupWMClass=com.perkelelabs.Strudel

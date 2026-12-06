@@ -1,0 +1,29 @@
+FROM registry.fedoraproject.org/fedora:45
+
+RUN dnf install -y --setopt=install_weak_deps=False \
+    gcc \
+    gcc-c++ \
+    make \
+    ninja-build \
+    meson \
+    python3 \
+    python3-tomli \
+    pkgconf-pkg-config \
+    bzip2 \
+    xz \
+    tar \
+    rpm-build \
+    cpio \
+    dnf5-plugins \
+    glib2-devel \
+    pixman-devel \
+    zlib-ng-compat-devel \
+    libzstd-devel \
+    libslirp-devel \
+    pipewire-devel \
+    usbredir-devel \
+    liburing-devel \
+    libfdt-devel \
+    && dnf clean all
+
+WORKDIR /build
