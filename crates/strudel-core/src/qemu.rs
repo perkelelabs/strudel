@@ -15,11 +15,9 @@ pub fn build_qemu_args(
 ) -> Vec<String> {
     let mut args = Vec::new();
 
-    let (smp_cores, smp_threads) = if config.cpu_cores >= 4 {
-        (config.cpu_cores / 2, 2)
-    } else {
-        (config.cpu_cores, 1)
-    };
+    // Present physical cores without fake SMT siblings (modern hybrid Intel CPUs have threads=1,
+    // and fake threads=2 hurts XNU scheduler placement under host load).
+    let (smp_cores, smp_threads) = (config.cpu_cores, 1);
     args.extend([
         // Ensure custom-built strudel-qemu-x86_64 finds Fedora's system ROMs (efi-virtio.rom, vgabios, kvmvapic)
         "-L".into(),
@@ -284,7 +282,7 @@ mod tests {
         assert!(args.iter().any(|a| a.contains("nvme,serial=STRUDELNVME01")));
         assert!(args.iter().any(|a| a.contains("aio=io_uring")));
         assert!(args.iter().any(|a| a.contains("non-adaptive=on")));
-        assert!(args.iter().any(|a| a == "4,cores=2,threads=2,sockets=1"));
+        assert!(args.iter().any(|a| a == "4,cores=4,threads=1,sockets=1"));
         assert!(args.iter().any(|a| a.contains("unix:/run/user/1000/strudel/sonoma.vnc.sock")));
         assert!(args.iter().any(|a| a.contains("unix:/run/user/1000/strudel/sonoma.qmp.sock")));
         assert!(args.iter().any(|a| a == "pipewire,id=snd0"));

@@ -21,6 +21,12 @@ where
     fs::create_dir_all(&config.data_dir)
         .map_err(|e| format!("failed to create VM dir {}: {e}", config.data_dir.display()))?;
 
+    // Best-effort disable Btrfs CoW on the VM data dir so newly created qcow2 images
+    // avoid severe fragmentation and double-CoW I/O overhead (no-op on non-Btrfs).
+    let _ = Command::new("chattr")
+        .args(["+C", &config.data_dir.to_string_lossy()])
+        .status();
+
     on_progress("Preparing UEFI NVRAM and OpenCore...", 5);
     let ovmf_vars_dst = config.data_dir.join("OVMF_VARS.fd");
     if !ovmf_vars_dst.exists() {

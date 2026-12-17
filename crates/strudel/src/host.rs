@@ -273,7 +273,7 @@ pub fn load_or_seed_registry() -> VmRegistry {
                 name: "macOS Sonoma".into(),
                 release: MacOsRelease::Sonoma14,
                 ram_mib: 12288,
-                cpu_cores: 8,
+                cpu_cores: 4,
                 disk_gib: 100,
                 smbios,
                 attach_installer: work_dir.join("BaseSystem.img").exists(),
